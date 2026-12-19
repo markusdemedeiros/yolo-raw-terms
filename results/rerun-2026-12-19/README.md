@@ -18,3 +18,6 @@ Tables: `TABLES.md` in each build folder (`python3 bench/report.py <folder>`).
 mode goals, in this package's build, during run-1-level load. Use it for
 `bench/compare_deterministic.py results/original results/rerun-2026-12-19/equivalence` (all
 timing-independent values identical), not for timings.
+
+`clean-clone/`: the headline goal in a fresh clone of this repository built from scratch (see the
+"Reproduction record" in the top-level README); load average 4.3 to 4.8.

@@ -24,7 +24,7 @@ Goal `shuf_80` (`H₁ ∗ … ∗ H₈₀ ⊢` a permutation, both sides shuffle
 - **A proof shape made for the kernel removes 96%** at n = 80, and up to 99.7% on goals where
   Yolo's index-based lemmas are at their worst (`rot_160` †: 4.49 s → 13 ms).
 - At n = 160 (`shuf`, † loaded machine): 2.98 s → 399 ms (RAW) → 162 ms (RAW2).
-- **RAW2 is not always better.** On reversed goals my chain shape is quadratic and RAW2 loses to
+- **RAW2 is not always better.** On reversed goals the RAW2 chain shape is quadratic and RAW2 loses to
   RAW (`rev_160` †: 362 ms against 48 ms).
 - **This is a small extension of Yolo**, not a new prover. The search is Yolo's, unchanged; only
   the step after it differs. It shows that Yolo's design, a fast search plus a certificate, gains
@@ -186,7 +186,8 @@ Ubuntu 26.04.1, Linux 7.0.0-30, with the build this package was extracted from.
 
 ## Build and reproduce
 
-Requirements: [elan](https://github.com/leanprover/elan), git, Python 3, `bc`, about 2 GB of disk.
+Requirements: [elan](https://github.com/leanprover/elan), git, Python 3, `bc`, about 1.2 GB of disk
+for the build plus the Lean toolchain.
 The toolchain (`leanprover/lean4:v4.38.0-rc1`) is pinned in `lean-toolchain`; Iris-Lean
 (commit `e436bf7391e5f9527e004eb8ead074c07836b354`, branch `v4.38-rc1`), Batteries (`8002ef06`)
 and Qq (`4169ba6a`) are pinned in `lake-manifest.json`. No Mathlib.
@@ -218,7 +219,30 @@ Measure on an otherwise idle machine, one process at a time.
 
 From a fresh clone of this repository into an empty directory, on 2026-12-19:
 
-RECORD_PLACEHOLDER
+Commands, run in an empty directory on the shared 16-core machine (Lean toolchain already
+installed by elan; Iris-Lean, Batteries and Qq fetched from GitHub; nothing reused from another
+build):
+
+```sh
+git clone <this repository> yolo-raw-terms && cd yolo-raw-terms     # at commit 7df1e60
+lake build SPLean SPLean.Bench.RawEmit:dynlib SPLean.Bench.Harness:dynlib SPLean.Bench.Aligned:dynlib
+bench/headline.sh results/clean-clone 5
+python3 bench/compare_deterministic.py results/original results/clean-clone
+```
+
+- Build: succeeded, 1,616 jobs, **4 min 6 s** wall (19 min CPU), including the dependency
+  fetches; 1.1 GB in `.lake/`. Load average 2.7 at the start.
+- Headline: 5 fresh processes, 2 min 40 s, load average 4.3 to 4.8 (not quiet):
+
+  | path | original (quiet) | clean clone (loaded) |
+  |---|---:|---:|
+  | Yolo replay, after-search cost | 897 ms | 911 ms |
+  | RAW, after-search cost | 100 ms | 102 ms |
+  | RAW2, after-search cost | 35.9 ms | 36.5 ms |
+  | unverified Yolo (YO) | 12.0 ms | 11.5 ms |
+
+- All timing-independent values for `shuf_80` (29) are identical to the original.
+- Data: [`results/rerun-2026-12-19/clean-clone/`](results/rerun-2026-12-19/clean-clone/).
 
 ## Files
 
