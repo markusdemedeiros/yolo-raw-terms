@@ -163,7 +163,9 @@ so.
   raw-text bytes, `raw_let` counts, axioms, errors) is identical to the original on all n ≤ 80
   goals, all 15 examples and the proof mode rows (`bench/compare_deterministic.py`), and the
   interleaved `shuf_80` reruns above agree between the two builds within 1.5% on replay and RAW
-  and within 4% on RAW2, with no consistent direction.
+  and within 4% on RAW2, with no consistent direction. One side effect: the file route's import time
+  (a plain file importing the package) is 1.3 s instead of 2.5 s (one smoke run,
+  `results/rerun-2026-12-19/fileroute-smoke/`).
 - Medians and ranges are over fresh processes; kernel and parse times are also repeated 3 to 5
   times inside each process.
 

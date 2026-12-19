@@ -1,0 +1,52 @@
+parsing took 0.504ms
+parsing took 9.9ms
+parsing took 0.0462ms
+linting took 0.261ms
+attribute application took 10.7ms
+instantiate metavars took 0.00208ms
+instantiate metavars took 0.0006ms
+instantiate metavars took 0.00176ms
+instantiate metavars took 0.00076ms
+instantiate metavars took 0.00028ms
+instantiate metavars took 0.0006ms
+instantiate metavars took 0.00036ms
+share common exprs took 0.2ms
+fix level params took 0.128ms
+let-to-have transformation took 0.0108ms
+let-to-have transformation took 0.0372ms
+type checking took 0.484ms
+attribute application took 0.00868ms
+attribute application took 0.00224ms
+process pre-definitions took 1.43ms
+linting took 0.905ms
+elaboration took 1.57ms
+attribute application took 0.0148ms
+instantiate metavars took 0.0018ms
+instantiate metavars took 0.00052ms
+instantiate metavars took 0.00364ms
+instantiate metavars took 0.00312ms
+instantiate metavars took 0.0004ms
+instantiate metavars took 0.00048ms
+instantiate metavars took 0.00024ms
+share common exprs took 25.9ms
+fix level params took 10.4ms
+let-to-have transformation took 0.00624ms
+type checking took 60.6ms
+attribute application took 0.0114ms
+attribute application took 0.00176ms
+process pre-definitions took 11.1ms
+linting took 2.61ms
+elaboration took 83.6ms
+elaboration took 0.644ms
+'q' depends on axioms: [propext, Classical.choice, Quot.sound]
+cumulative profiling times:
+	attribute application 10.7ms
+	elaboration 85.8ms
+	fix level params 10.5ms
+	instantiate metavars 0.00956ms
+	let-to-have transformation 0.0516ms
+	linting 4.08ms
+	parsing 10.5ms
+	process pre-definitions 12.5ms
+	share common exprs 26.1ms
+	type checking 61.1ms

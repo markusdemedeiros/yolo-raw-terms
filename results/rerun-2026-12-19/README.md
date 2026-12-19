@@ -21,3 +21,7 @@ timing-independent values identical), not for timings.
 
 `clean-clone/`: the headline goal in a fresh clone of this repository built from scratch (see the
 "Reproduction record" in the top-level README); load average 4.3 to 4.8.
+
+`fileroute-smoke/`: one run of `bench/fileroute/run.sh 1` in this package's build (no Mathlib),
+to check the script works; one process per file, machine loaded.  Without Mathlib the
+imports-only file takes 1.3 s instead of 2.5 s.
