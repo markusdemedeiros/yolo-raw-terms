@@ -1,0 +1,1134 @@
+{
+ "shuf_80": {
+  "values": {
+   "B_YO.w|tactic_us": [
+    1799,
+    1829,
+    1802,
+    1747,
+    1777
+   ],
+   "B_YO.q|tactic_us": [
+    11671,
+    11528,
+    11331,
+    11422,
+    11590
+   ],
+   "B_PR.w|tactic_us": [
+    25807,
+    24814,
+    25455,
+    24280,
+    27000
+   ],
+   "B_PR.q|tactic_us": [
+    811107,
+    779771,
+    784721,
+    770497,
+    796184
+   ],
+   "B_RAW.w|raw.search_us": [
+    70,
+    75,
+    74,
+    72,
+    71
+   ],
+   "B_RAW.w|raw.script_steps": [
+    5,
+    5,
+    5,
+    5,
+    5
+   ],
+   "B_RAW.w|raw.emit_us": [
+    62,
+    64,
+    64,
+    102,
+    63
+   ],
+   "B_RAW.w|raw.text_bytes": [
+    1049,
+    1049,
+    1049,
+    1049,
+    1049
+   ],
+   "B_RAW.w|raw.text_raw_lets": [
+    17,
+    17,
+    17,
+    17,
+    17
+   ],
+   "B_RAW.w|raw.parse_us": [
+    188,
+    233,
+    176,
+    185,
+    202
+   ],
+   "B_RAW.w|raw.instantiate_us": [
+    58,
+    52,
+    57,
+    55,
+    57
+   ],
+   "B_RAW.w|tactic_us": [
+    518,
+    597,
+    543,
+    553,
+    572
+   ],
+   "B_RAW.q|raw.search_us": [
+    9982,
+    9128,
+    9341,
+    9776,
+    9173
+   ],
+   "B_RAW.q|raw.script_steps": [
+    161,
+    161,
+    161,
+    161,
+    161
+   ],
+   "B_RAW.q|raw.emit_us": [
+    1204,
+    1185,
+    1275,
+    1214,
+    1194
+   ],
+   "B_RAW.q|raw.text_bytes": [
+    79540,
+    79540,
+    79540,
+    79540,
+    79540
+   ],
+   "B_RAW.q|raw.text_raw_lets": [
+    1920,
+    1920,
+    1920,
+    1920,
+    1920
+   ],
+   "B_RAW.q|raw.parse_us": [
+    5633,
+    5624,
+    5687,
+    5677,
+    5544
+   ],
+   "B_RAW.q|raw.instantiate_us": [
+    815,
+    708,
+    778,
+    743,
+    710
+   ],
+   "B_RAW.q|tactic_us": [
+    19127,
+    18152,
+    18580,
+    18829,
+    18066
+   ],
+   "B_RAW2.w|raw.search_us": [
+    87,
+    78,
+    68,
+    68,
+    72
+   ],
+   "B_RAW2.w|raw.emit_us": [
+    59,
+    65,
+    95,
+    56,
+    61
+   ],
+   "B_RAW2.w|raw.text_bytes": [
+    405,
+    405,
+    405,
+    405,
+    405
+   ],
+   "B_RAW2.w|raw.text_raw_lets": [
+    8,
+    8,
+    8,
+    8,
+    8
+   ],
+   "B_RAW2.w|raw.parse_us": [
+    88,
+    109,
+    86,
+    82,
+    102
+   ],
+   "B_RAW2.w|raw.instantiate_us": [
+    4,
+    6,
+    5,
+    5,
+    6
+   ],
+   "B_RAW2.w|tactic_us": [
+    367,
+    434,
+    387,
+    362,
+    384
+   ],
+   "B_RAW2.q|raw.search_us": [
+    9190,
+    9021,
+    9157,
+    9096,
+    9546
+   ],
+   "B_RAW2.q|raw.emit_us": [
+    2716,
+    2822,
+    2814,
+    2789,
+    2864
+   ],
+   "B_RAW2.q|raw.text_bytes": [
+    199682,
+    199682,
+    199682,
+    199682,
+    199682
+   ],
+   "B_RAW2.q|raw.text_raw_lets": [
+    3609,
+    3609,
+    3609,
+    3609,
+    3609
+   ],
+   "B_RAW2.q|raw.parse_us": [
+    14856,
+    14801,
+    14717,
+    14978,
+    15120
+   ],
+   "B_RAW2.q|raw.instantiate_us": [
+    2318,
+    2459,
+    2402,
+    2752,
+    2531
+   ],
+   "B_RAW2.q|tactic_us": [
+    32467,
+    32597,
+    32611,
+    33695,
+    33527
+   ],
+   "B_PR.q|term.has_sorry": [
+    "false",
+    "false",
+    "false",
+    "false",
+    "false"
+   ],
+   "B_PR.q|term.tree_size": [
+    227941,
+    227941,
+    227941,
+    227941,
+    227941
+   ],
+   "B_PR.q|term.dag_size": [
+    5368,
+    5368,
+    5368,
+    5368,
+    5368
+   ],
+   "B_PR.q|term.depth": [
+    338,
+    338,
+    338,
+    338,
+    338
+   ],
+   "B_PR.q|type.tree_size": [
+    2081,
+    2081,
+    2081,
+    2081,
+    2081
+   ],
+   "B_PR.q|type.dag_size": [
+    421,
+    421,
+    421,
+    421,
+    421
+   ],
+   "B_PR.q|type.depth": [
+    169,
+    169,
+    169,
+    169,
+    169
+   ],
+   "B_PR.q|orig.kernel_thm_us": [
+    100313,
+    100409,
+    100901,
+    101754,
+    103320
+   ],
+   "B_PR.q|orig.kernel_defn_us": [
+    99041,
+    99116,
+    99613,
+    100799,
+    101425
+   ],
+   "B_PR.q|orig.kernel_opaque_us": [
+    99993,
+    99647,
+    99234,
+    99942,
+    101791
+   ],
+   "B_PR.q|orig.kernel_stmt_def_us": [
+    228,
+    220,
+    229,
+    226,
+    248
+   ],
+   "B_PR.q|orig.kernel_thm_behind_def_us": [
+    102123,
+    100142,
+    99768,
+    100852,
+    102339
+   ],
+   "B_PR.q|orig.addDecl_thm_us": [
+    105160,
+    103549,
+    101010,
+    102957,
+    104355
+   ],
+   "B_PR.q|raw.share.print_us": [
+    172539,
+    170448,
+    159420,
+    169246,
+    165438
+   ],
+   "B_PR.q|raw.share.bytes": [
+    74146,
+    74146,
+    74146,
+    74146,
+    74146
+   ],
+   "B_PR.q|raw.share.raw_lets": [
+    687,
+    687,
+    687,
+    687,
+    687
+   ],
+   "B_PR.q|raw.type.print_us": [
+    7898,
+    7576,
+    7737,
+    8377,
+    7902
+   ],
+   "B_PR.q|raw.type.bytes": [
+    5952,
+    5952,
+    5952,
+    5952,
+    5952
+   ],
+   "B_PR.q|raw.noshare.bytes": [
+    1076360,
+    1076360,
+    1076360,
+    1076360,
+    1076360
+   ],
+   "B_PR.q|raw.noshare.print_us": [
+    293980,
+    284226,
+    289467,
+    293217,
+    292573
+   ],
+   "B_PR.q|raw.noshare.parse_us": [
+    91230,
+    91056,
+    90933,
+    92261,
+    92434
+   ],
+   "B_PR.q|raw.noshare.parsed_tree_size": [
+    227941,
+    227941,
+    227941,
+    227941,
+    227941
+   ],
+   "B_PR.q|raw.noshare.parsed_dag_size": [
+    5368,
+    5368,
+    5368,
+    5368,
+    5368
+   ],
+   "B_PR.q|raw.noshare.kernel_thm_us": [
+    152396,
+    148553,
+    147420,
+    150231,
+    152885
+   ],
+   "B_PR.q|raw.noshare.kernel_defn_us": [
+    153476,
+    150936,
+    148957,
+    152582,
+    156974
+   ],
+   "B_PR.q|raw.noshare.kernel_opaque_us": [
+    152122,
+    151110,
+    147714,
+    151934,
+    154568
+   ],
+   "B_PR.q|raw.noshare.kernel_stmt_def_us": [
+    258,
+    243,
+    227,
+    264,
+    250
+   ],
+   "B_PR.q|raw.noshare.kernel_thm_behind_def_us": [
+    151695,
+    148723,
+    145931,
+    149341,
+    151850
+   ],
+   "B_PR.q|raw.share.parse_us": [
+    7629,
+    7603,
+    7397,
+    7212,
+    8425
+   ],
+   "B_PR.q|raw.share.roundtrip_equal": [
+    "true",
+    "true",
+    "true",
+    "true",
+    "true"
+   ],
+   "B_PR.q|raw.share.parsed_tree_size": [
+    227941,
+    227941,
+    227941,
+    227941,
+    227941
+   ],
+   "B_PR.q|raw.share.parsed_dag_size": [
+    5368,
+    5368,
+    5368,
+    5368,
+    5368
+   ],
+   "B_PR.q|raw.share.kernel_thm_us": [
+    102460,
+    102640,
+    100176,
+    101560,
+    102085
+   ],
+   "B_PR.q|raw.share.kernel_defn_us": [
+    101727,
+    101871,
+    99748,
+    100393,
+    102864
+   ],
+   "B_PR.q|raw.share.kernel_opaque_us": [
+    102170,
+    102518,
+    99390,
+    101561,
+    102429
+   ],
+   "B_PR.q|raw.share.kernel_stmt_def_us": [
+    250,
+    231,
+    220,
+    249,
+    225
+   ],
+   "B_PR.q|raw.share.kernel_thm_behind_def_us": [
+    102540,
+    103169,
+    100063,
+    102071,
+    101821
+   ],
+   "B_PR.q|raw.share_rawtype.kernel_thm_us": [
+    104206,
+    102106,
+    102114,
+    102091,
+    103834
+   ],
+   "B_PR.q|raw.share_rawtype.kernel_defn_us": [
+    102245,
+    104024,
+    100081,
+    101722,
+    103526
+   ],
+   "B_PR.q|raw.share_rawtype.kernel_opaque_us": [
+    103090,
+    102446,
+    100298,
+    101122,
+    103342
+   ],
+   "B_PR.q|raw.share_rawtype.kernel_stmt_def_us": [
+    326,
+    283,
+    284,
+    312,
+    313
+   ],
+   "B_PR.q|raw.share_rawtype.kernel_thm_behind_def_us": [
+    101880,
+    101336,
+    100538,
+    101022,
+    104220
+   ],
+   "B_RAW.q|term.has_sorry": [
+    "false",
+    "false",
+    "false",
+    "false",
+    "false"
+   ],
+   "B_RAW.q|term.tree_size": [
+    126337,
+    126337,
+    126337,
+    126337,
+    126337
+   ],
+   "B_RAW.q|term.dag_size": [
+    3371,
+    3371,
+    3371,
+    3371,
+    3371
+   ],
+   "B_RAW.q|term.depth": [
+    255,
+    255,
+    255,
+    255,
+    255
+   ],
+   "B_RAW.q|type.tree_size": [
+    2081,
+    2081,
+    2081,
+    2081,
+    2081
+   ],
+   "B_RAW.q|type.dag_size": [
+    421,
+    421,
+    421,
+    421,
+    421
+   ],
+   "B_RAW.q|type.depth": [
+    169,
+    169,
+    169,
+    169,
+    169
+   ],
+   "B_RAW.q|orig.kernel_thm_us": [
+    93832,
+    93370,
+    92904,
+    92667,
+    93799
+   ],
+   "B_RAW.q|orig.kernel_defn_us": [
+    91507,
+    92033,
+    90531,
+    92334,
+    93211
+   ],
+   "B_RAW.q|orig.kernel_opaque_us": [
+    91445,
+    91862,
+    89933,
+    91151,
+    91741
+   ],
+   "B_RAW.q|orig.kernel_stmt_def_us": [
+    244,
+    265,
+    245,
+    255,
+    242
+   ],
+   "B_RAW.q|orig.kernel_thm_behind_def_us": [
+    93164,
+    92908,
+    91764,
+    92462,
+    93266
+   ],
+   "B_RAW.q|orig.addDecl_thm_us": [
+    92387,
+    94093,
+    92461,
+    93529,
+    95206
+   ],
+   "B_RAW.q|raw.share.print_us": [
+    85183,
+    90223,
+    84560,
+    90897,
+    92417
+   ],
+   "B_RAW.q|raw.share.bytes": [
+    47432,
+    47432,
+    47432,
+    47432,
+    47432
+   ],
+   "B_RAW.q|raw.share.raw_lets": [
+    386,
+    386,
+    386,
+    386,
+    386
+   ],
+   "B_RAW.q|raw.type.print_us": [
+    7307,
+    7746,
+    7516,
+    7800,
+    7751
+   ],
+   "B_RAW.q|raw.type.bytes": [
+    5952,
+    5952,
+    5952,
+    5952,
+    5952
+   ],
+   "B_RAW.q|raw.noshare.bytes": [
+    568267,
+    568267,
+    568267,
+    568267,
+    568267
+   ],
+   "B_RAW.q|raw.noshare.print_us": [
+    164207,
+    166525,
+    162957,
+    169927,
+    167323
+   ],
+   "B_RAW.q|raw.noshare.parse_us": [
+    50168,
+    49857,
+    49704,
+    50802,
+    50430
+   ],
+   "B_RAW.q|raw.noshare.parsed_tree_size": [
+    126337,
+    126337,
+    126337,
+    126337,
+    126337
+   ],
+   "B_RAW.q|raw.noshare.parsed_dag_size": [
+    3371,
+    3371,
+    3371,
+    3371,
+    3371
+   ],
+   "B_RAW.q|raw.noshare.kernel_thm_us": [
+    116564,
+    116540,
+    116564,
+    117682,
+    120237
+   ],
+   "B_RAW.q|raw.noshare.kernel_defn_us": [
+    116229,
+    119226,
+    115119,
+    119446,
+    119678
+   ],
+   "B_RAW.q|raw.noshare.kernel_opaque_us": [
+    117745,
+    118522,
+    115750,
+    118302,
+    121149
+   ],
+   "B_RAW.q|raw.noshare.kernel_stmt_def_us": [
+    281,
+    230,
+    251,
+    262,
+    294
+   ],
+   "B_RAW.q|raw.noshare.kernel_thm_behind_def_us": [
+    119044,
+    116675,
+    115348,
+    116470,
+    119429
+   ],
+   "B_RAW.q|raw.share.parse_us": [
+    4583,
+    4953,
+    4388,
+    4564,
+    4546
+   ],
+   "B_RAW.q|raw.share.roundtrip_equal": [
+    "true",
+    "true",
+    "true",
+    "true",
+    "true"
+   ],
+   "B_RAW.q|raw.share.parsed_tree_size": [
+    126337,
+    126337,
+    126337,
+    126337,
+    126337
+   ],
+   "B_RAW.q|raw.share.parsed_dag_size": [
+    3371,
+    3371,
+    3371,
+    3371,
+    3371
+   ],
+   "B_RAW.q|raw.share.kernel_thm_us": [
+    92218,
+    92640,
+    92009,
+    92037,
+    93489
+   ],
+   "B_RAW.q|raw.share.kernel_defn_us": [
+    90848,
+    90769,
+    90819,
+    91598,
+    92139
+   ],
+   "B_RAW.q|raw.share.kernel_opaque_us": [
+    90800,
+    91965,
+    89971,
+    91933,
+    91847
+   ],
+   "B_RAW.q|raw.share.kernel_stmt_def_us": [
+    265,
+    264,
+    241,
+    238,
+    264
+   ],
+   "B_RAW.q|raw.share.kernel_thm_behind_def_us": [
+    92894,
+    91620,
+    91903,
+    93956,
+    92650
+   ],
+   "B_RAW.q|raw.share_rawtype.kernel_thm_us": [
+    92287,
+    91638,
+    90945,
+    93181,
+    92772
+   ],
+   "B_RAW.q|raw.share_rawtype.kernel_defn_us": [
+    92481,
+    91354,
+    90598,
+    92308,
+    92806
+   ],
+   "B_RAW.q|raw.share_rawtype.kernel_opaque_us": [
+    92248,
+    90792,
+    90670,
+    92210,
+    93122
+   ],
+   "B_RAW.q|raw.share_rawtype.kernel_stmt_def_us": [
+    347,
+    304,
+    282,
+    301,
+    277
+   ],
+   "B_RAW.q|raw.share_rawtype.kernel_thm_behind_def_us": [
+    93063,
+    90970,
+    90771,
+    92619,
+    92895
+   ],
+   "B_RAW2.q|term.has_sorry": [
+    "false",
+    "false",
+    "false",
+    "false",
+    "false"
+   ],
+   "B_RAW2.q|term.tree_size": [
+    1526559,
+    1526559,
+    1526559,
+    1526559,
+    1526559
+   ],
+   "B_RAW2.q|term.dag_size": [
+    9272,
+    9272,
+    9272,
+    9272,
+    9272
+   ],
+   "B_RAW2.q|term.depth": [
+    173,
+    173,
+    173,
+    173,
+    173
+   ],
+   "B_RAW2.q|type.tree_size": [
+    2081,
+    2081,
+    2081,
+    2081,
+    2081
+   ],
+   "B_RAW2.q|type.dag_size": [
+    421,
+    421,
+    421,
+    421,
+    421
+   ],
+   "B_RAW2.q|type.depth": [
+    169,
+    169,
+    169,
+    169,
+    169
+   ],
+   "B_RAW2.q|orig.kernel_thm_us": [
+    16334,
+    15891,
+    14138,
+    14457,
+    16086
+   ],
+   "B_RAW2.q|orig.kernel_defn_us": [
+    11617,
+    10668,
+    9852,
+    9983,
+    11947
+   ],
+   "B_RAW2.q|orig.kernel_opaque_us": [
+    10970,
+    10235,
+    9374,
+    9091,
+    11295
+   ],
+   "B_RAW2.q|orig.kernel_stmt_def_us": [
+    246,
+    245,
+    218,
+    229,
+    297
+   ],
+   "B_RAW2.q|orig.kernel_thm_behind_def_us": [
+    15967,
+    15042,
+    14049,
+    13381,
+    15617
+   ],
+   "B_RAW2.q|orig.addDecl_thm_us": [
+    17531,
+    16290,
+    15255,
+    15476,
+    17183
+   ],
+   "B_RAW2.q|raw.share.print_us": [
+    291251,
+    271937,
+    286795,
+    279947,
+    288474
+   ],
+   "B_RAW2.q|raw.share.bytes": [
+    147841,
+    147841,
+    147841,
+    147841,
+    147841
+   ],
+   "B_RAW2.q|raw.share.raw_lets": [
+    1949,
+    1949,
+    1949,
+    1949,
+    1949
+   ],
+   "B_RAW2.q|raw.type.print_us": [
+    7787,
+    7189,
+    7441,
+    7548,
+    7912
+   ],
+   "B_RAW2.q|raw.type.bytes": [
+    5952,
+    5952,
+    5952,
+    5952,
+    5952
+   ],
+   "B_RAW2.q|raw.noshare.bytes": [
+    8581503,
+    8581503,
+    8581503,
+    8581503,
+    8581503
+   ],
+   "B_RAW2.q|raw.noshare.print_us": [
+    1459360,
+    1455682,
+    1449516,
+    1475490,
+    1499988
+   ],
+   "B_RAW2.q|raw.noshare.parse_us": [
+    634639,
+    636897,
+    626915,
+    638130,
+    641423
+   ],
+   "B_RAW2.q|raw.noshare.parsed_tree_size": [
+    1526559,
+    1526559,
+    1526559,
+    1526559,
+    1526559
+   ],
+   "B_RAW2.q|raw.noshare.parsed_dag_size": [
+    9272,
+    9272,
+    9272,
+    9272,
+    9272
+   ],
+   "B_RAW2.q|raw.noshare.kernel_thm_us": [
+    359374,
+    368589,
+    365194,
+    370395,
+    376965
+   ],
+   "B_RAW2.q|raw.noshare.kernel_defn_us": [
+    294581,
+    293451,
+    281564,
+    300269,
+    309631
+   ],
+   "B_RAW2.q|raw.noshare.kernel_opaque_us": [
+    300885,
+    295000,
+    291800,
+    297714,
+    305861
+   ],
+   "B_RAW2.q|raw.noshare.kernel_stmt_def_us": [
+    338,
+    288,
+    263,
+    291,
+    313
+   ],
+   "B_RAW2.q|raw.noshare.kernel_thm_behind_def_us": [
+    366621,
+    368127,
+    364624,
+    367117,
+    377330
+   ],
+   "B_RAW2.q|raw.share.parse_us": [
+    12484,
+    13126,
+    12935,
+    13613,
+    13306
+   ],
+   "B_RAW2.q|raw.share.roundtrip_equal": [
+    "true",
+    "true",
+    "true",
+    "true",
+    "true"
+   ],
+   "B_RAW2.q|raw.share.parsed_tree_size": [
+    1526559,
+    1526559,
+    1526559,
+    1526559,
+    1526559
+   ],
+   "B_RAW2.q|raw.share.parsed_dag_size": [
+    9272,
+    9272,
+    9272,
+    9272,
+    9272
+   ],
+   "B_RAW2.q|raw.share.kernel_thm_us": [
+    14140,
+    14374,
+    14334,
+    15445,
+    15809
+   ],
+   "B_RAW2.q|raw.share.kernel_defn_us": [
+    11641,
+    11864,
+    12124,
+    12583,
+    13241
+   ],
+   "B_RAW2.q|raw.share.kernel_opaque_us": [
+    11216,
+    11061,
+    11263,
+    11907,
+    12724
+   ],
+   "B_RAW2.q|raw.share.kernel_stmt_def_us": [
+    227,
+    228,
+    220,
+    240,
+    247
+   ],
+   "B_RAW2.q|raw.share.kernel_thm_behind_def_us": [
+    13888,
+    13879,
+    13545,
+    14999,
+    14915
+   ],
+   "B_RAW2.q|raw.share_rawtype.kernel_thm_us": [
+    15326,
+    14643,
+    14342,
+    15478,
+    16671
+   ],
+   "B_RAW2.q|raw.share_rawtype.kernel_defn_us": [
+    12654,
+    11893,
+    11685,
+    12356,
+    13810
+   ],
+   "B_RAW2.q|raw.share_rawtype.kernel_opaque_us": [
+    12294,
+    10949,
+    11393,
+    11939,
+    13587
+   ],
+   "B_RAW2.q|raw.share_rawtype.kernel_stmt_def_us": [
+    291,
+    241,
+    253,
+    277,
+    307
+   ],
+   "B_RAW2.q|raw.share_rawtype.kernel_thm_behind_def_us": [
+    14560,
+    13707,
+    13842,
+    14680,
+    15441
+   ]
+  },
+  "notes": [],
+  "walls": [
+   31.6,
+   31.28,
+   30.93,
+   31.44,
+   31.81
+  ]
+ }
+}

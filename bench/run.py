@@ -11,6 +11,7 @@ import json, re, subprocess, sys, time, statistics, os
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
+ROOT = str(HERE.parent) + "/"   # stripped from messages so results hold no machine paths
 
 def run_once(runner, f):
     t0 = time.monotonic()
@@ -28,7 +29,7 @@ def run_once(runner, f):
                 k2, v2 = extra.split("=")
                 if k2 in ("min", "max"): vals[f"{decl}|{key}.{k2}"] = int(v2)
         elif "error" in line or "depends on axioms" in line:
-            errs.append(line[:300])
+            errs.append(line.replace(ROOT, "")[:300])
     return vals, errs, wall, p.returncode
 
 def main():
