@@ -36,15 +36,16 @@ elab "timed " label:str " => " tac:tacticSeq : tactic => do
   emit decl label.getString (us ns)
 
 elab "#copy_scripts " src:ident dst:ident : command => do
-  let a := src.getId; let b := dst.getId
-  let m ← tacticScriptRef.get
-  let mut m' := m
-  for (k, v) in m.toList do
-    let k' := Name.fromComponents (k.components.map fun c => if c == a then b else c)
-    if k' != k then
-      m' := m'.insert k' v
-      currentPositionInTacticScriptRef.modify (·.insert k' 0)
-  tacticScriptRef.set m'
+  -- Yolo keeps recorded scripts in `tacticScriptRef`, keyed by declaration name.  For every key
+  -- with a `src` component, store the same script under the name with `dst` in its place, and
+  -- reset that name's replay position.
+  let rename (n : Name) : Name :=
+    (n.components.map (fun c => if c == src.getId then dst.getId else c)).foldl Name.append .anonymous
+  let entries := (← tacticScriptRef.get).toList.filterMap fun (n, s) =>
+    if rename n == n then none else some (rename n, s)
+  for (n, s) in entries do
+    tacticScriptRef.modify (·.insert n s)
+    currentPositionInTacticScriptRef.modify (·.insert n 0)
 
 /-! ## Term statistics -/
 

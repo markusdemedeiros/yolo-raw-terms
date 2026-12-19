@@ -1,0 +1,5 @@
+{
+ "note": "Measured on a loaded machine (several benchmark processes at once plus other experiments on the same 16-core machine). Treat these numbers as upper bounds with a wider error. Rows without the mark ran one `lean` process at a time with a load average near 1.",
+ "rows": ["shuf_160", "rev_80", "rev_160", "rot_80", "rot_160", "same_80", "same_160"],
+ "tables": ["ipm", "interp", "fileroute"]
+}

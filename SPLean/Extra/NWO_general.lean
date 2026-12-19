@@ -1,8 +1,15 @@
+/-
+Derived from the Yolo paper artifact (Zenodo record 20366499, YOLO_artefact.zip,
+YOLO/case-studies/iris-lean/SPLean/Extra/NWO_general.lean), by Valentin Mikhalchuk, Vladimir Gladshtein and
+Ilya Sergey, licensed under the Apache License 2.0 (see LICENSES/Apache-2.0.txt).
+MODIFIED for this package: ported to Lean v4.38.0-rc1 and Iris-Lean v4.38-rc1, and the Mathlib
+import removed. NOTICE.md lists every change; `git log -p -- SPLean/Extra/NWO_general.lean` shows them.
+-/
 import Iris.BI
 import Iris.ProofMode
 import Qq
 import Iris.Algebra.OFE
-import Mathlib.Tactic.NthRewrite
+
 
 import Lean
 import Lean.Elab.Tactic
@@ -1104,7 +1111,7 @@ lemma hwand_process_cancel_left (i j : ℕ ) (ll l' lr : List PROP) (hs : List P
     simp[List.eraseIdx_eq_take_drop_succ] at HH
     apply @Iris.BI.BIBase.Entails.trans (Q := iprop(_root_.sep (List.take j l' ++ List.drop (j + 1) l') ∗
     _root_.sep (iprop(_root_.sep (List.take i ll ++ List.drop (i + 1) ll) -∗ _root_.sep lr) :: hs) ∗ hlt ))
-    nth_rewrite 1 [List.append_assoc]
+    rewrite (occs := .pos [1]) [List.append_assoc]
     apply @Iris.BI.BIBase.Entails.trans (Q := iprop(((_root_.sep (List.take j l') ∗ _root_.sep (l'[j]?.toList ++ List.drop (j + 1) l')) ∗
     iprop(_root_.sep (List.take i ll ++ ll[i]?.toList ++ List.drop (i + 1) ll) -∗ _root_.sep lr) ∗ _root_.sep (hs)) ∗
       hlt))
@@ -1159,7 +1166,7 @@ lemma hwand_process_cancel_left (i j : ℕ ) (ll l' lr : List PROP) (hs : List P
     istop
     apply @Iris.BI.BIBase.Entails.trans (Q := iprop(_root_.sep l'[j]?.toList ∗
     ((_root_.sep (List.take i ll) ∗  _root_.sep (ll[i]?.toList)∗_root_.sep (List.drop (i + 1) ll)) -∗ _root_.sep lr) ∗ _root_.sep hs))
-    nth_rewrite 1 [List.append_assoc]
+    rewrite (occs := .pos [1]) [List.append_assoc]
     iintro ⟨a,c,d⟩
     isplitl [a]
     iassumption
@@ -1190,7 +1197,7 @@ lemma hwand_process_cancel_left (i j : ℕ ) (ll l' lr : List PROP) (hs : List P
     istop
     apply BiEntails.mpr unpack_sep''
     simp
-    nth_rewrite 1 [←List.append_assoc]
+    rewrite (occs := .pos [1]) [←List.append_assoc]
     apply @Iris.BI.BIBase.Entails.trans (Q := (iprop(_root_.sep (List.take i ll ++ l'[j]?.toList) ∗ _root_.sep (List.drop (i + 1) ll))))
     iintro ⟨a,b,c⟩
     isplitl [a b]
@@ -1476,8 +1483,8 @@ lemma process_cancel_right_ (j : ℕ ) (ll l' : List PROP)  : (some h = l'[j]?) 
     have helper : ll'.eraseIdx 0 = ll :=
     by
       simp[List.eraseIdx_eq_take_drop_succ, ll']
-    nth_rewrite 1 [←helper]
-    have helper1 :  l'[j]? = ll'[0]? := by aesop
+    rewrite (occs := .pos [1]) [←helper]
+    have helper1 :  l'[j]? = ll'[0]? := by simp [ll', ← Heq]  -- port: was `by aesop` (Aesop comes with Mathlib)
     apply process_cancel_right
     assumption
 

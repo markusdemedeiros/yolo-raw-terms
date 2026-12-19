@@ -1,0 +1,64 @@
+parsing took 0.534ms
+parsing took 4.65ms
+parsing took 0.0522ms
+declTypeLinter took 0.0343ms
+tacticAnalysis took 0.0625ms
+linting took 1.39ms
+stateful linting took 0.0207ms
+attribute application took 30.1ms
+instantiate metavars took 0.00192ms
+instantiate metavars took 0.00068ms
+instantiate metavars took 0.00236ms
+instantiate metavars took 0.00068ms
+instantiate metavars took 0.00032ms
+instantiate metavars took 0.0006ms
+instantiate metavars took 0.00028ms
+share common exprs took 0.115ms
+fix level params took 0.0793ms
+let-to-have transformation took 0.0108ms
+let-to-have transformation took 0.0202ms
+type checking took 0.256ms
+attribute application took 0.00644ms
+attribute application took 0.00224ms
+process pre-definitions took 0.806ms
+declTypeLinter took 0.461ms
+tacticAnalysis took 0.0933ms
+linting took 2.66ms
+stateful linting took 0.0396ms
+elaboration took 1.34ms
+attribute application took 0.0164ms
+instantiate metavars took 0.00228ms
+instantiate metavars took 0.00072ms
+instantiate metavars took 0.00396ms
+instantiate metavars took 0.00236ms
+instantiate metavars took 0.0004ms
+instantiate metavars took 0.00048ms
+instantiate metavars took 0.00032ms
+share common exprs took 5.82ms
+fix level params took 1.93ms
+let-to-have transformation took 0.00516ms
+type checking took 15.9ms
+attribute application took 0.0132ms
+attribute application took 0.00208ms
+process pre-definitions took 2.67ms
+declTypeLinter took 0.334ms
+tacticAnalysis took 0.0948ms
+linting took 3.37ms
+stateful linting took 0.0301ms
+elaboration took 25.3ms
+elaboration took 2.13ms
+'q' depends on axioms: [propext, Classical.choice, Quot.sound]
+cumulative profiling times:
+	attribute application 30.1ms
+	declTypeLinter 0.863ms
+	elaboration 28.8ms
+	fix level params 2.01ms
+	instantiate metavars 0.00932ms
+	let-to-have transformation 0.0337ms
+	linting 8.76ms
+	parsing 5.27ms
+	process pre-definitions 3.47ms
+	share common exprs 5.94ms
+	stateful linting 0.139ms
+	tacticAnalysis 0.312ms
+	type checking 16.1ms

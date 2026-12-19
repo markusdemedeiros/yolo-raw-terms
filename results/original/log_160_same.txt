@@ -1,0 +1,3 @@
+[same_160 native rep 1/3] wall=107.4s rc=0 metrics=304
+[same_160 native rep 2/3] wall=107.3s rc=0 metrics=304
+[same_160 native rep 3/3] wall=109.2s rc=0 metrics=304

@@ -1,3 +1,4 @@
+-- Modified for this package: batteries v4.36.0 -> v4.38.0-rc1, `.andSubmodules` glob; see NOTICE.md.
 import Lake
 open Lake DSL
 

@@ -1,11 +1,17 @@
+/-
+Derived from the Yolo paper artifact (Zenodo record 20366499, YOLO_artefact.zip,
+YOLO/case-studies/iris-lean/SPLean/Common/Util.lean), by Valentin Mikhalchuk, Vladimir Gladshtein and
+Ilya Sergey, licensed under the Apache License 2.0 (see LICENSES/Apache-2.0.txt).
+MODIFIED for this package: ported to Lean v4.38.0-rc1 and Iris-Lean v4.38-rc1, and the Mathlib
+import removed. NOTICE.md lists every change; `git log -p -- SPLean/Common/Util.lean` shows them.
+-/
 import Lean
 import Lean.Elab.Tactic
 import Batteries.Lean.Meta.UnusedNames
 import Qq
 import Ssreflect.Lang
+import SPLean.Common.MathlibShim  -- added for this package: replaces the Mathlib import
 
-
-import Mathlib.Data.Set.Function
 
 open Lean Lean.Expr Lean.Meta Qq
 open Lean Elab Command Term Meta Tactic
@@ -205,8 +211,4 @@ elab_rules : tactic
 
 /- Auxiliary Theory -/
 
-theorem Function.invFunOn_app_eq (f : α -> β) [Nonempty α]
-  (inj : Set.InjOn f s)
-  (h : i ∈ s) : (f.invFunOn s (f i)) = i := by
-  apply inj=> //
-  srw (Function.invFunOn_apply_eq (f := f)) //
+-- Removed for this package: `Function.invFunOn_app_eq` (unused here; it needs Mathlib's `Set`).

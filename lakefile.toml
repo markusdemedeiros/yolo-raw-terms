@@ -1,0 +1,21 @@
+name = "splean"
+defaultTargets = ["SPLean"]
+
+[leanOptions]
+pp.unicode.fun = true
+
+# Iris-Lean, branch v4.38-rc1, pinned to an exact commit.  The Lean package lives in the
+# repository's Iris/ subdirectory.
+[[require]]
+name = "iris"
+git = "https://github.com/leanprover-community/iris-lean"
+rev = "e436bf7391e5f9527e004eb8ead074c07836b354"
+subDir = "Iris"
+
+[[require]]
+name = "ssreflect"
+path = "vendor/lean-ssr"
+
+[[lean_lib]]
+name = "SPLean"
+precompileModules = true

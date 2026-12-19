@@ -1,0 +1,5 @@
+.lake
+*.olean
+bench/fileroute/gen/
+results/rerun-*/scratch/
+__pycache__/

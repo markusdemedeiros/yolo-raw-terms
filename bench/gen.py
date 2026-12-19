@@ -5,8 +5,8 @@ Usage: gen.py <outdir> <family> <n> [--modes YO,PR,RAW,IPM] [--reps K]
 
 Families
   shuf  : H_s(1) * ... * H_s(n) |- H_t(1) * ... * H_t(n), both sides shuffled with
-          random.Random(2026 + n) (the generator of Yolo's own cancellation benchmark,
-          verse-lab/yolo jar-extension bench/gen.py), atoms are variables H1..Hn : PROP.
+          shuffled_sides(n) (seed 2026 + n, the convention of
+          Yolo's own SPLean cancellation benchmark), atoms are variables H1..Hn : PROP.
   same  : P 0 * ... * P (n-1) |- P 0 * ... * P (n-1), with P : Nat -> PROP.
   rev   : P 0 * ... * P (n-1) |- P (n-1) * ... * P 0.
   rot   : P 0 * ... * P (n-1) |- P 1 * ... * P (n-1) * P 0  (same order, rotated by one; unlike
@@ -35,14 +35,29 @@ set_option linter.unusedVariables false
 """
 
 def stars(xs):
-    rows = [" ∗ ".join(xs[k:k + 10]) for k in range(0, len(xs), 10)]
-    return " ∗\n  ".join(rows)
+    """Join atoms with ∗, ten per line."""
+    out = ""
+    for i, x in enumerate(xs):
+        if i:
+            out += " ∗\n  " if i % 10 == 0 else " ∗ "
+        out += x
+    return out
+
+def shuffled_sides(n):
+    """Left and right atom orders for `shuf_n`: two independent shuffles of 1..n from one
+    generator seeded with 2026 + n (left first).  Same convention as the cancellation goals of
+    Yolo's own SPLean benchmark, so the goal family matches."""
+    g = random.Random(2026 + n)
+    sides = []
+    for _ in ("left", "right"):
+        order = list(range(1, n + 1))
+        g.shuffle(order)
+        sides.append(order)
+    return sides
 
 def statement(family, n):
     if family == "shuf":
-        rng = random.Random(2026 + n)
-        lhs = list(range(1, n + 1)); rhs = list(range(1, n + 1))
-        rng.shuffle(lhs); rng.shuffle(rhs)
+        lhs, rhs = shuffled_sides(n)
         binders = "(" + " ".join(f"H{i}" for i in range(1, n + 1)) + " : PROP)"
         l = [f"H{i}" for i in lhs]; r = [f"H{i}" for i in rhs]
         names = [f"H{i}" for i in lhs]

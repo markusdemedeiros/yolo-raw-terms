@@ -16,9 +16,9 @@ from pathlib import Path
 dump = Path(sys.argv[1]); family = sys.argv[2]; n = int(sys.argv[3]); out = Path(sys.argv[4])
 behind_def = "--def-statement" in sys.argv
 assert family == "shuf"
-rng = random.Random(2026 + n)
-lhs = list(range(1, n + 1)); rhs = list(range(1, n + 1))
-rng.shuffle(lhs); rng.shuffle(rhs)
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+from gen import shuffled_sides
+lhs, rhs = shuffled_sides(n)
 pos = {h: i for i, h in enumerate(lhs)}
 r_idx = [pos[h] for h in rhs]
 

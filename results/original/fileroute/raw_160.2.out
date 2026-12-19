@@ -1,0 +1,42 @@
+parsing took 4.35ms
+parsing took 0.0541ms
+declTypeLinter took 0.0328ms
+tacticAnalysis took 0.068ms
+linting took 1.5ms
+stateful linting took 0.0327ms
+attribute application took 16.8ms
+instantiate metavars took 0.003ms
+instantiate metavars took 0.00088ms
+instantiate metavars took 0.00532ms
+instantiate metavars took 0.0024ms
+instantiate metavars took 0.00048ms
+instantiate metavars took 0.00068ms
+instantiate metavars took 0.00028ms
+share common exprs took 5.41ms
+fix level params took 2.21ms
+let-to-have transformation took 0.0438ms
+type checking took 373ms
+attribute application took 0.0133ms
+attribute application took 0.00232ms
+process pre-definitions took 2.47ms
+declTypeLinter took 0.869ms
+tacticAnalysis took 0.143ms
+linting took 4.23ms
+stateful linting took 0.0328ms
+elaboration took 68.5ms
+elaboration took 2.36ms
+'q' depends on axioms: [propext, Classical.choice, Quot.sound]
+cumulative profiling times:
+	attribute application 16.8ms
+	declTypeLinter 0.974ms
+	elaboration 71ms
+	fix level params 2.21ms
+	instantiate metavars 0.00676ms
+	let-to-have transformation 0.0423ms
+	linting 7.16ms
+	parsing 4.43ms
+	process pre-definitions 2.47ms
+	share common exprs 5.41ms
+	stateful linting 0.0883ms
+	tacticAnalysis 0.282ms
+	type checking 373ms
