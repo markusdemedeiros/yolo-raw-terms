@@ -38,15 +38,15 @@ def getGoalProp : Lean.Elab.Tactic.TacticM Q(Prop) := do
 
 
 def delabAll :=
-  (withOptions (fun _ => KVMap.empty.insert `pp.funBinderTypes true) $ PrettyPrinter.delab ·)
+  (withOptions (fun _ => Options.empty.insert `pp.funBinderTypes true) $ PrettyPrinter.delab ·)
 
 def delabPpAll :=
-  (withOptions (fun _ => KVMap.empty.insert `pp.all true) $ PrettyPrinter.delab ·)
+  (withOptions (fun _ => Options.empty.insert `pp.all true) $ PrettyPrinter.delab ·)
 
 
 def delabNoNotations :=
   (withOptions (fun _ =>
-    (((KVMap.empty.insert
+    (((Options.empty.insert
       `pp.all true).insert
       `pp.universes false).insert
       `pp.deepTerms true).insert

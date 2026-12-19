@@ -10,11 +10,11 @@ package ssreflect where
   -- add any additional package configuration options here
 
 require batteries from
-    git "https://github.com/leanprover-community/batteries" @ "v4.36.0"
+    git "https://github.com/leanprover-community/batteries" @ "v4.38.0-rc1"
 
 @[default_target]
 lean_lib Ssreflect {
-  globs := #[.submodules `Ssreflect]
+  globs := #[.andSubmodules `Ssreflect]
 }
   -- add any library configuration options here
 

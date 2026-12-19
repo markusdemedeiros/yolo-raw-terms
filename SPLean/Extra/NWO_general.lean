@@ -11,7 +11,7 @@ import Qq
 import Ssreflect.Lang
 import SPLean.Common.Util
 
-open Iris.BI hiding sep
+open Iris.BI hiding sep Embed
 
 
 
@@ -681,7 +681,7 @@ by
       iintro a
       isplit
       { iassumption }
-      ipure_intro
+      ipureintro
       apply True.intro
     }
     {
@@ -744,7 +744,7 @@ elab "sep_norm" : tactic => do
         try rfl
 
       intro sep_norm_eq
-      rw[←sep_norm_eq]
+      rewrite [←sep_norm_eq]  -- port: was `rw`; its closing `rfl` now solves `H ⊢ H` (Entails.rfl became @[refl]) and the next step failed
       clear sep_norm_eq
       try simp only [List.append]
     |}
@@ -761,10 +761,10 @@ by
    apply @Iris.BI.BIBase.Entails.trans (Q := iprop(emp ∗ emp ∗ hl))
    iintro a
    isplit
-   ipure_intro
+   ipureintro
    apply True.intro
    isplit
-   ipure_intro
+   ipureintro
    apply True.intro
    iassumption
    apply H
@@ -778,9 +778,9 @@ by
   intro H
   iintro ⟨h, _, _⟩
   isplitl []
-  iemp_intro
+  iempintro
   isplitl []
-  iemp_intro
+  iempintro
   iapply H
   iassumption
 
@@ -825,7 +825,7 @@ by
     iassumption
     iintro a
     isplit
-    ipure_intro
+    ipureintro
     apply True.intro
     iassumption
   | cons y ys ih =>
@@ -1036,7 +1036,7 @@ by
   apply @Iris.BI.BIBase.Entails.trans (Q := iprop( emp ∗ (emp -∗ H)))
   iintro a
   isplit
-  ipure_intro
+  ipureintro
   apply True.intro
   iassumption
   iintro ⟨a,b⟩
@@ -1165,7 +1165,7 @@ lemma hwand_process_cancel_left (i j : ℕ ) (ll l' lr : List PROP) (hs : List P
     iassumption
     isplitl [c]
     istop
-    apply @Iris.BI.wand_mono_l
+    apply @Iris.BI.wand_mono_left
     apply @Iris.BI.BIBase.Entails.trans (Q := iprop(_root_.sep (List.take i ll) ∗ _root_.sep (ll[i]?.toList ++ List.drop (i + 1) ll)))
     apply @Iris.BI.sep_mono
     iintro a
@@ -1250,7 +1250,7 @@ lemma hwand_process_emp_left (i: ℕ) (ll : List PROP) (H : PROP) : (ll[i]? =  s
     iintro ⟨a,b⟩
     isplitl [a]
     istop
-    apply @Iris.BI.wand_mono_l
+    apply @Iris.BI.wand_mono_left
     apply @Iris.BI.BIBase.Entails.trans (Q := iprop(_root_.sep (List.take i ll) ∗  _root_.sep (List.drop (i + 1) ll) ))
     apply BiEntails.mpr unpack_sep''
     apply @Iris.BI.BIBase.Entails.trans (Q := iprop(_root_.sep (List.take i ll) ∗  _root_.sep (iprop(emp) :: List.drop (i + 1) ll) ))
@@ -1261,7 +1261,7 @@ lemma hwand_process_emp_left (i: ℕ) (ll : List PROP) (H : PROP) : (ll[i]? =  s
     apply @Iris.BI.BIBase.Entails.trans (Q := iprop(emp ∗ _root_.sep (List.drop (i + 1) ll) ))
     iintro a
     isplitr
-    iemp_intro
+    iempintro
     iassumption
     apply BiEntails.mpr sep_unfold
     apply BiEntails.mp unpack_sep''
@@ -1281,13 +1281,13 @@ lemma hwand_move_empty_left (l' l'': List PROP) (H : PROP) :
     apply @Iris.BI.BIBase.Entails.trans (Q := iprop( emp ∗ _root_.sep hs ∗ _root_.sep (l' ++ (lr ++ l'')) ))
     iintro a
     isplit
-    ipure_intro
+    ipureintro
     apply True.intro
     istop
     apply @Iris.BI.BIBase.Entails.trans (Q := iprop( emp ∗_root_.sep l' ∗ (iprop(emp -∗ _root_.sep lr) ∗ _root_.sep (hs)) ∗ _root_.sep l'' ))
     iintro ⟨a,b,c⟩
     isplit
-    ipure_intro
+    ipureintro
     apply True.intro
     isplitl [a]
     iassumption
@@ -1328,7 +1328,7 @@ by
   apply @Iris.BI.BIBase.Entails.trans (Q := iprop( emp ∗ sep l' ))
   iintro a
   isplit
-  ipure_intro
+  ipureintro
   apply True.intro
   iexact a
   apply BiEntails.mpr sep_unfold
@@ -1545,7 +1545,7 @@ lemma hwand_left_right {l₁ l₂ ll : List PROP} :
   iintro ⟨a,b⟩; isplitl [b]; iassumption; iassumption
   apply BiEntails.mp unpack_sep''
   apply @Iris.BI.BIBase.Entails.trans (Q := iprop( emp ∗ emp ∗ _root_.sep (l₁++ ll) ))
-  iintro a; isplitl []; iemp_intro; isplitl []; iemp_intro; iassumption
+  iintro a; isplitl []; iempintro; isplitl []; iempintro; iassumption
   apply @Iris.BI.BIBase.Entails.trans (Q := iprop( emp ∗ emp ∗ _root_.sep l₂ ))
   apply H
   iintro ⟨a,b,c⟩; iassumption
@@ -1610,8 +1610,8 @@ lemma hforall_left_right {hla : PROP} {J : α → PROP} :
   isplitl [a]
   iassumption
   isplitl []
-  iemp_intro
-  iemp_intro
+  iempintro
+  iempintro
   apply @Iris.BI.BIBase.Entails.trans (Q := iprop( emp ∗ emp ∗ (J x) ))
   apply H
   iintro ⟨a,b,c⟩
@@ -2250,14 +2250,14 @@ lemma xsimp_example_keep_left (H1 H2 : PROP) : H1 ∗ H2 ⊢ H1 := by
   test_mode_init_current_position
   xsimp'
   iintro _
-  iemp_intro
+  iempintro
 
 
 lemma xsimp_example_keep_right (H1 H2 : PROP) : H1 ∗ H2 ⊢ H2 := by
   test_mode_init_current_position
   xsimp'
   iintro _
-  iemp_intro
+  iempintro
 
 
 lemma xsimp_example_swap_pair (H1 H2 : PROP) : H1 ∗ H2 ⊢ H2 ∗ H1 := by
@@ -2274,14 +2274,14 @@ lemma xsimp_example_select_middle (H1 H2 H3 : PROP) : H1 ∗ H2 ∗ H3 ⊢ H2 :=
   test_mode_init_current_position
   xsimp'
   iintro _
-  iemp_intro
+  iempintro
 
 
 lemma xsimp_example_select_ends (H1 H2 H3 : PROP) : H1 ∗ H2 ∗ H3 ⊢ H3 ∗ H1 := by
   test_mode_init_current_position
   xsimp'
   iintro _
-  iemp_intro
+  iempintro
 
 
 lemma xsimp_example_apply_wand (H1 H2 : PROP) : (H1 -∗ H2) ∗ H1 ⊢ H2 := by
@@ -2313,7 +2313,7 @@ lemma xsimp_example_true_frame (H : PROP) : H ∗ True ⊢ H := by
   test_mode_init_current_position
   xsimp'
   iintro _
-  iemp_intro
+  iempintro
 
 
 lemma xsimp_example_later_step (P : PROP) : □ ▷^[5] P ∗ ▷^[3] P ⊢ ▷^[4] P := by
