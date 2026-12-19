@@ -1,0 +1,99 @@
+import SPLean.Bench.Aligned
+open Iris.BI hiding sep Embed
+open YoloBench
+universe u
+set_option Elab.async false
+set_option maxRecDepth 1000000
+set_option maxHeartbeats 0
+set_option linter.unusedTactic false
+set_option linter.unusedVariables false
+
+namespace B_YO
+set_option hsimp.yolo true in
+theorem w {PROP : Type u} [bi : Iris.BI PROP] [aff : BIAffine PROP] (A B : PROP) : A ∗ B ⊢ B ∗ A := by
+  test_mode_init_current_position
+  timed "tactic_us" => xsimp'
+set_option hsimp.yolo true in
+theorem q {PROP : Type u} [bi : Iris.BI PROP] [aff : BIAffine PROP] (H1 H2 H3 H4 H5 H6 H7 H8 H9 H10 H11 H12 H13 H14 H15 H16 H17 H18 H19 H20 H21 H22 H23 H24 H25 H26 H27 H28 H29 H30 H31 H32 H33 H34 H35 H36 H37 H38 H39 H40 H41 H42 H43 H44 H45 H46 H47 H48 H49 H50 H51 H52 H53 H54 H55 H56 H57 H58 H59 H60 H61 H62 H63 H64 H65 H66 H67 H68 H69 H70 H71 H72 H73 H74 H75 H76 H77 H78 H79 H80 H81 H82 H83 H84 H85 H86 H87 H88 H89 H90 H91 H92 H93 H94 H95 H96 H97 H98 H99 H100 H101 H102 H103 H104 H105 H106 H107 H108 H109 H110 H111 H112 H113 H114 H115 H116 H117 H118 H119 H120 H121 H122 H123 H124 H125 H126 H127 H128 H129 H130 H131 H132 H133 H134 H135 H136 H137 H138 H139 H140 H141 H142 H143 H144 H145 H146 H147 H148 H149 H150 H151 H152 H153 H154 H155 H156 H157 H158 H159 H160 : PROP) :
+  H152 ∗ H150 ∗ H44 ∗ H141 ∗ H70 ∗ H87 ∗ H116 ∗ H134 ∗ H103 ∗ H12 ∗
+  H32 ∗ H33 ∗ H48 ∗ H130 ∗ H45 ∗ H22 ∗ H42 ∗ H158 ∗ H5 ∗ H9 ∗
+  H53 ∗ H69 ∗ H28 ∗ H52 ∗ H95 ∗ H118 ∗ H72 ∗ H65 ∗ H139 ∗ H129 ∗
+  H102 ∗ H94 ∗ H31 ∗ H88 ∗ H54 ∗ H20 ∗ H98 ∗ H68 ∗ H115 ∗ H128 ∗
+  H135 ∗ H106 ∗ H119 ∗ H124 ∗ H58 ∗ H36 ∗ H111 ∗ H49 ∗ H89 ∗ H79 ∗
+  H96 ∗ H107 ∗ H112 ∗ H64 ∗ H51 ∗ H136 ∗ H13 ∗ H76 ∗ H131 ∗ H59 ∗
+  H35 ∗ H2 ∗ H114 ∗ H143 ∗ H85 ∗ H137 ∗ H77 ∗ H160 ∗ H149 ∗ H16 ∗
+  H10 ∗ H101 ∗ H82 ∗ H41 ∗ H17 ∗ H120 ∗ H61 ∗ H132 ∗ H74 ∗ H123 ∗
+  H151 ∗ H157 ∗ H56 ∗ H1 ∗ H105 ∗ H78 ∗ H7 ∗ H144 ∗ H39 ∗ H18 ∗
+  H121 ∗ H113 ∗ H37 ∗ H71 ∗ H4 ∗ H63 ∗ H30 ∗ H108 ∗ H83 ∗ H34 ∗
+  H146 ∗ H55 ∗ H148 ∗ H140 ∗ H26 ∗ H138 ∗ H126 ∗ H15 ∗ H109 ∗ H154 ∗
+  H92 ∗ H23 ∗ H91 ∗ H14 ∗ H21 ∗ H145 ∗ H66 ∗ H19 ∗ H93 ∗ H75 ∗
+  H50 ∗ H117 ∗ H3 ∗ H47 ∗ H25 ∗ H8 ∗ H73 ∗ H142 ∗ H110 ∗ H29 ∗
+  H153 ∗ H81 ∗ H24 ∗ H104 ∗ H159 ∗ H147 ∗ H38 ∗ H156 ∗ H100 ∗ H43 ∗
+  H84 ∗ H127 ∗ H57 ∗ H133 ∗ H122 ∗ H6 ∗ H40 ∗ H97 ∗ H90 ∗ H46 ∗
+  H155 ∗ H86 ∗ H125 ∗ H11 ∗ H62 ∗ H67 ∗ H99 ∗ H60 ∗ H80 ∗ H27
+  ⊢
+  H95 ∗ H74 ∗ H88 ∗ H90 ∗ H137 ∗ H101 ∗ H129 ∗ H104 ∗ H73 ∗ H40 ∗
+  H38 ∗ H24 ∗ H112 ∗ H75 ∗ H91 ∗ H54 ∗ H16 ∗ H10 ∗ H159 ∗ H83 ∗
+  H34 ∗ H85 ∗ H89 ∗ H6 ∗ H51 ∗ H19 ∗ H122 ∗ H114 ∗ H48 ∗ H39 ∗
+  H35 ∗ H87 ∗ H109 ∗ H156 ∗ H1 ∗ H15 ∗ H127 ∗ H128 ∗ H76 ∗ H58 ∗
+  H32 ∗ H26 ∗ H67 ∗ H120 ∗ H152 ∗ H125 ∗ H52 ∗ H84 ∗ H81 ∗ H150 ∗
+  H22 ∗ H131 ∗ H106 ∗ H102 ∗ H153 ∗ H17 ∗ H92 ∗ H105 ∗ H27 ∗ H118 ∗
+  H139 ∗ H149 ∗ H107 ∗ H79 ∗ H30 ∗ H146 ∗ H130 ∗ H103 ∗ H117 ∗ H147 ∗
+  H124 ∗ H41 ∗ H68 ∗ H53 ∗ H115 ∗ H116 ∗ H25 ∗ H61 ∗ H135 ∗ H126 ∗
+  H9 ∗ H144 ∗ H93 ∗ H121 ∗ H60 ∗ H86 ∗ H78 ∗ H136 ∗ H50 ∗ H33 ∗
+  H100 ∗ H140 ∗ H37 ∗ H14 ∗ H113 ∗ H148 ∗ H12 ∗ H23 ∗ H56 ∗ H2 ∗
+  H134 ∗ H45 ∗ H46 ∗ H69 ∗ H111 ∗ H36 ∗ H29 ∗ H63 ∗ H44 ∗ H133 ∗
+  H110 ∗ H96 ∗ H43 ∗ H154 ∗ H47 ∗ H64 ∗ H123 ∗ H4 ∗ H57 ∗ H20 ∗
+  H138 ∗ H5 ∗ H160 ∗ H82 ∗ H13 ∗ H31 ∗ H21 ∗ H145 ∗ H94 ∗ H108 ∗
+  H7 ∗ H3 ∗ H142 ∗ H157 ∗ H77 ∗ H49 ∗ H62 ∗ H28 ∗ H119 ∗ H158 ∗
+  H59 ∗ H42 ∗ H70 ∗ H141 ∗ H155 ∗ H80 ∗ H72 ∗ H143 ∗ H99 ∗ H8 ∗
+  H11 ∗ H66 ∗ H71 ∗ H97 ∗ H18 ∗ H132 ∗ H151 ∗ H55 ∗ H98 ∗ H65 := by
+  test_mode_init_current_position
+  timed "tactic_us" => xsimp'
+end B_YO
+
+#copy_scripts B_YO B_PR
+namespace B_PR
+set_option hsimp.yolo false in
+theorem w {PROP : Type u} [bi : Iris.BI PROP] [aff : BIAffine PROP] (A B : PROP) : A ∗ B ⊢ B ∗ A := by
+  timed "tactic_us" => xsimp'
+set_option hsimp.yolo false in
+theorem q {PROP : Type u} [bi : Iris.BI PROP] [aff : BIAffine PROP] (H1 H2 H3 H4 H5 H6 H7 H8 H9 H10 H11 H12 H13 H14 H15 H16 H17 H18 H19 H20 H21 H22 H23 H24 H25 H26 H27 H28 H29 H30 H31 H32 H33 H34 H35 H36 H37 H38 H39 H40 H41 H42 H43 H44 H45 H46 H47 H48 H49 H50 H51 H52 H53 H54 H55 H56 H57 H58 H59 H60 H61 H62 H63 H64 H65 H66 H67 H68 H69 H70 H71 H72 H73 H74 H75 H76 H77 H78 H79 H80 H81 H82 H83 H84 H85 H86 H87 H88 H89 H90 H91 H92 H93 H94 H95 H96 H97 H98 H99 H100 H101 H102 H103 H104 H105 H106 H107 H108 H109 H110 H111 H112 H113 H114 H115 H116 H117 H118 H119 H120 H121 H122 H123 H124 H125 H126 H127 H128 H129 H130 H131 H132 H133 H134 H135 H136 H137 H138 H139 H140 H141 H142 H143 H144 H145 H146 H147 H148 H149 H150 H151 H152 H153 H154 H155 H156 H157 H158 H159 H160 : PROP) :
+  H152 ∗ H150 ∗ H44 ∗ H141 ∗ H70 ∗ H87 ∗ H116 ∗ H134 ∗ H103 ∗ H12 ∗
+  H32 ∗ H33 ∗ H48 ∗ H130 ∗ H45 ∗ H22 ∗ H42 ∗ H158 ∗ H5 ∗ H9 ∗
+  H53 ∗ H69 ∗ H28 ∗ H52 ∗ H95 ∗ H118 ∗ H72 ∗ H65 ∗ H139 ∗ H129 ∗
+  H102 ∗ H94 ∗ H31 ∗ H88 ∗ H54 ∗ H20 ∗ H98 ∗ H68 ∗ H115 ∗ H128 ∗
+  H135 ∗ H106 ∗ H119 ∗ H124 ∗ H58 ∗ H36 ∗ H111 ∗ H49 ∗ H89 ∗ H79 ∗
+  H96 ∗ H107 ∗ H112 ∗ H64 ∗ H51 ∗ H136 ∗ H13 ∗ H76 ∗ H131 ∗ H59 ∗
+  H35 ∗ H2 ∗ H114 ∗ H143 ∗ H85 ∗ H137 ∗ H77 ∗ H160 ∗ H149 ∗ H16 ∗
+  H10 ∗ H101 ∗ H82 ∗ H41 ∗ H17 ∗ H120 ∗ H61 ∗ H132 ∗ H74 ∗ H123 ∗
+  H151 ∗ H157 ∗ H56 ∗ H1 ∗ H105 ∗ H78 ∗ H7 ∗ H144 ∗ H39 ∗ H18 ∗
+  H121 ∗ H113 ∗ H37 ∗ H71 ∗ H4 ∗ H63 ∗ H30 ∗ H108 ∗ H83 ∗ H34 ∗
+  H146 ∗ H55 ∗ H148 ∗ H140 ∗ H26 ∗ H138 ∗ H126 ∗ H15 ∗ H109 ∗ H154 ∗
+  H92 ∗ H23 ∗ H91 ∗ H14 ∗ H21 ∗ H145 ∗ H66 ∗ H19 ∗ H93 ∗ H75 ∗
+  H50 ∗ H117 ∗ H3 ∗ H47 ∗ H25 ∗ H8 ∗ H73 ∗ H142 ∗ H110 ∗ H29 ∗
+  H153 ∗ H81 ∗ H24 ∗ H104 ∗ H159 ∗ H147 ∗ H38 ∗ H156 ∗ H100 ∗ H43 ∗
+  H84 ∗ H127 ∗ H57 ∗ H133 ∗ H122 ∗ H6 ∗ H40 ∗ H97 ∗ H90 ∗ H46 ∗
+  H155 ∗ H86 ∗ H125 ∗ H11 ∗ H62 ∗ H67 ∗ H99 ∗ H60 ∗ H80 ∗ H27
+  ⊢
+  H95 ∗ H74 ∗ H88 ∗ H90 ∗ H137 ∗ H101 ∗ H129 ∗ H104 ∗ H73 ∗ H40 ∗
+  H38 ∗ H24 ∗ H112 ∗ H75 ∗ H91 ∗ H54 ∗ H16 ∗ H10 ∗ H159 ∗ H83 ∗
+  H34 ∗ H85 ∗ H89 ∗ H6 ∗ H51 ∗ H19 ∗ H122 ∗ H114 ∗ H48 ∗ H39 ∗
+  H35 ∗ H87 ∗ H109 ∗ H156 ∗ H1 ∗ H15 ∗ H127 ∗ H128 ∗ H76 ∗ H58 ∗
+  H32 ∗ H26 ∗ H67 ∗ H120 ∗ H152 ∗ H125 ∗ H52 ∗ H84 ∗ H81 ∗ H150 ∗
+  H22 ∗ H131 ∗ H106 ∗ H102 ∗ H153 ∗ H17 ∗ H92 ∗ H105 ∗ H27 ∗ H118 ∗
+  H139 ∗ H149 ∗ H107 ∗ H79 ∗ H30 ∗ H146 ∗ H130 ∗ H103 ∗ H117 ∗ H147 ∗
+  H124 ∗ H41 ∗ H68 ∗ H53 ∗ H115 ∗ H116 ∗ H25 ∗ H61 ∗ H135 ∗ H126 ∗
+  H9 ∗ H144 ∗ H93 ∗ H121 ∗ H60 ∗ H86 ∗ H78 ∗ H136 ∗ H50 ∗ H33 ∗
+  H100 ∗ H140 ∗ H37 ∗ H14 ∗ H113 ∗ H148 ∗ H12 ∗ H23 ∗ H56 ∗ H2 ∗
+  H134 ∗ H45 ∗ H46 ∗ H69 ∗ H111 ∗ H36 ∗ H29 ∗ H63 ∗ H44 ∗ H133 ∗
+  H110 ∗ H96 ∗ H43 ∗ H154 ∗ H47 ∗ H64 ∗ H123 ∗ H4 ∗ H57 ∗ H20 ∗
+  H138 ∗ H5 ∗ H160 ∗ H82 ∗ H13 ∗ H31 ∗ H21 ∗ H145 ∗ H94 ∗ H108 ∗
+  H7 ∗ H3 ∗ H142 ∗ H157 ∗ H77 ∗ H49 ∗ H62 ∗ H28 ∗ H119 ∗ H158 ∗
+  H59 ∗ H42 ∗ H70 ∗ H141 ∗ H155 ∗ H80 ∗ H72 ∗ H143 ∗ H99 ∗ H8 ∗
+  H11 ∗ H66 ∗ H71 ∗ H97 ∗ H18 ∗ H132 ∗ H151 ∗ H55 ∗ H98 ∗ H65 := by
+  timed "tactic_us" => xsimp'
+end B_PR
+
+#print axioms B_PR.q
+#raw_bench B_PR.q 3

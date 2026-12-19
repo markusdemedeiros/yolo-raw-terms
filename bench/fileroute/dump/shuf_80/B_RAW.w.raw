@@ -1,0 +1,19 @@
+fun (P : Type.{u}) (bi : (@Iris.BI.{u} P)) (aff : (@Iris.BI.BIAffine.{u} P bi)) (a0 a1 : P) =>
+raw_let $B := (@Iris.BI.toBIBase.{u} P bi);
+raw_let $sep := (@Iris.BI.BIBase.sep.{u} P $B);
+raw_let $ys := (@sep.{u} P bi);
+raw_let $cons := (@List.cons.{u} P);
+raw_let $L0 := (@List.nil.{u} P);
+raw_let $E := ($ys $L0);
+raw_let $refl := fun x : P => (@Eq.refl.{(succ u)} (@Option.{u} P) (@Option.some.{u} P x));
+raw_let $L1 := ($cons a1 $L0);
+raw_let $L2 := ($cons a0 $L1);
+raw_let $L3 := ($cons a0 $L0);
+raw_let $L4 := ($cons a1 $L3);
+raw_let $S0 := ($sep ($ys $L0) ($sep $E ($ys $L4)));
+raw_let $p4 := (@final_left_right.{u} P bi aff ($sep $E ($sep $E $E)));
+raw_let $p3 := (@process_cancel_right_.{u} P bi aff a0 ($ys $L0) $E 0 $L0 $L3 ($refl a0) $p4);
+raw_let $p2 := (@process_cancel_right_.{u} P bi aff a1 ($ys $L0) $E 0 $L3 $L4 ($refl a1) $p3);
+raw_let $p1 := (@acc_other_left.{u} P bi aff a1 $E $S0 $L0 $L3 $p2);
+raw_let $p0 := (@acc_other_left.{u} P bi aff a0 $E $S0 $L1 $L0 $p1);
+(@init_proof_reconstruction.{u} P bi aff ($ys $L2) ($ys $L4) $p0)
