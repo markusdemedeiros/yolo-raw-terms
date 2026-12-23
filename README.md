@@ -1,3 +1,7 @@
+> [!WARNING]
+> This repo is fully AI-generated. I am publicising it in order to share the experiment itself, but I do not make any claims abou the results. 
+
+
 # Yolo + raw terms: checking Yolo's separation-logic proofs without tactic replay
 
 **Result.** [Yolo](https://github.com/verse-lab/yolo) proves separation-logic entailments in Lean
@@ -8,6 +12,17 @@ text instead of replaying it. On Yolo's Iris-Lean instance, for a shuffled 80-at
 of getting a kernel-checked proof after the search drops from **897 ms to 100 ms** with Yolo's own
 lemmas, and to **36 ms** with lemmas shaped for the kernel. The elaborator part drops from 795 ms
 to 7.6 ms; the kernel is then the main remaining cost.
+
+**Closest work: Yolo's own next version.** The authors came to the same conclusion before us: on the
+[`jar-extension`](https://github.com/verse-lab/yolo) branch of their repository, Yolo no longer replays tactics but builds the proof
+term directly, inside Lean, for their own logic SPLean. Their files report 17.6 s for replay against 1.0 s for direct terms on
+`cancel800`; we quote these numbers and did not rerun them. The idea behind our kernel-shaped lemmas (RAW2) comes from the kernel-cost
+study on that branch. The branch goes further than we do: it can keep the cancelled atoms in a balanced tree, so that one cancellation
+costs the kernel O(log n) and not O(n). That is the mend that our RAW2 lacks on reversed goals. It also verifies whole programs, ported
+from Sisyphus. What this package adds is small: the same step for Yolo's Iris-Lean instance, by way of raw term text, and its
+measurements. We read commit `a7a5186` of 1 December 2026, still the newest on 23 December; it has no Iris-Lean code.
+
+**What it covers.** Goals made of `∗` and `emp`: 11 of Yolo's 15 Iris-Lean examples. The four with wands are rejected.
 
 Goal `shuf_80` (`H₁ ∗ … ∗ H₈₀ ⊢` a permutation, both sides shuffled), native code, median of
 5 fresh `lean` processes, one process at a time on a quiet machine:
@@ -27,8 +42,7 @@ Goal `shuf_80` (`H₁ ∗ … ∗ H₈₀ ⊢` a permutation, both sides shuffle
 - **RAW2 is not always better.** On reversed goals the RAW2 chain shape is quadratic and RAW2 loses to
   RAW (`rev_160` †: 362 ms against 48 ms).
 - **This is a small extension of Yolo**, not a new prover. The search is Yolo's, unchanged; only
-  the step after it differs. It shows that Yolo's design, a fast search plus a certificate, gains
-  directly from a new Lean feature.
+  the step after it differs.
 
 † marks numbers measured on a loaded machine (see [Caveats](#caveats)).
 "End to end" is search plus reconstruction. "After-search cost" is everything needed to get a
@@ -120,10 +134,6 @@ so.
    native. Interpreted, the search is about 2× slower and replay about 1.15× slower († rows);
    replay is Lean's own elaborator, native either way, so the interpreter does not explain the
    replay cost.
-7. **Upstream has moved past tactic replay for SPLean.** The `jar-extension` branch of
-   verse-lab/yolo builds proof terms directly and has its own kernel-cost study. Its result files
-   report, for SPLean `cancel800`, tactic replay 17.6 s against direct terms 1.0 s. We quote these
-   and did not rerun them; that branch has no Iris-Lean code.
 
 ## Caveats
 
@@ -146,7 +156,7 @@ so.
   `rw` to `rewrite`. We believe the original toolchain did not have this problem, but could not
   build it to check.
 - **RAW2 loses on reversed goals** (`rev`): its text is quadratic there (1.5 MB at `rev_160`). A
-  balanced chain would fix this; we did not build it.
+  balanced tree, as on Yolo's `jar-extension` branch, should fix this; we did not build it.
 - **Theorem vs definition.** RAW2 terms check about 45% slower as `theorem` than as `def`;
   putting the statement behind a `def` does not change that. Replay and RAW terms show no gap.
   Our explanation (re-sharing in `add_theorem`) is a guess; we did not profile the kernel.
